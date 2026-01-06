@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Hex Color Generator</title>
+    <style>
+        /* CSS: Basic styling to make it look like a project */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s ease; /* Smooth color transition */
+        }
+
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        span#colorCode {
+            color: #007BFF;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98); /* Slight click effect */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Background Color: <span id="colorCode">#FFFFFF</span></h2>
+        <button id="changeColorBtn">Change Background</button>
+    </div>
+
+    <script>
+        // JavaScript: Logic to generate random Hex codes
+
+        const btn = document.getElementById("changeColorBtn");
+        const colorText = document.getElementById("colorCode");
+
+        // Hex codes rely on these 16 characters
+        const hexChars = "0123456789ABCDEF";
+
+        btn.addEventListener("click", () => {
+            let hexColor = "#";
+            
+            // Loop 6 times to generate a 6-digit hex code
+            for (let i = 0; i < 6; i++) {
+                // Pick a random number between 0 and 15
+                const randomIndex = Math.floor(Math.random() * 16);
+                // Add the character at that index to our string
+                hexColor += hexChars[randomIndex];
+            }
+
+            // Apply the color to the body
+            document.body.style.backgroundColor = hexColor;
+            
+            // Update the text to show the code
+            colorText.textContent = hexColor;
+        });
+    </script>
+
+</body>
+</html>
