@@ -2,7 +2,7 @@
 
 A simple and interactive frontend web project that generates random hexadecimal color codes and changes the background color of the page dynamically.
 
-## 🚀 Features
+## Features
 
 * **Random Color Generation:** Uses JavaScript to generate unique 6-digit Hex codes from the standard 16-character set.
 * **Visual Feedback:** Instantly updates the background color of the entire page upon clicking the button.
